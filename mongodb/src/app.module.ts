@@ -6,7 +6,8 @@ import { AppService } from './app.service';
 @Module({
   imports: [
     MongooseModule.forRoot(
-      'mongodb://admin:Inomjon_0105@mongodb-container:27017/docker?authSource=admin',
+      process.env.MONGO_URI ??
+        'mongodb://admin:Inomjon_0105@mongodb:27017/docker?authSource=admin',
     ),
   ],
   controllers: [AppController],
